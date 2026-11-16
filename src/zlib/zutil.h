@@ -126,7 +126,9 @@ extern const char * const z_errmsg[10]; /* indexed by 2-zlib_error */
 #  endif
 #endif
 
-#if defined(MACOS) || defined(TARGET_OS_MAC)
+/* Classic Mac OS has no fdopen(), but Darwin-based macOS does. Modern
+ * system headers also define TARGET_OS_MAC, so do not use it alone. */
+#if (defined(MACOS) || defined(TARGET_OS_MAC)) && !defined(__MACH__)
 #  define OS_CODE  0x07
 #  if defined(__MWERKS__) && __dest_os != __be_os && __dest_os != __win32_os
 #    include <unix.h> /* for fdopen */

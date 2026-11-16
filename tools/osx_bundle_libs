@@ -44,6 +44,7 @@ _frameworks_folder_path="${FRAMEWORKS_FOLDER_PATH:-${_contents_folder}/Framework
 # Get tool names/paths from the environment in case we're cross compiling
 _otool="${OTOOL:-otool}"
 _install_name_tool="${INSTALL_NAME_TOOL:-install_name_tool}"
+_codesign="${CODESIGN:-codesign}"
 
 if [ -n "${TARGET_BUILD_DIR}" ]; then
 	cd "${TARGET_BUILD_DIR}"
@@ -124,3 +125,14 @@ bundle_dependencies() {
 
 mkdir -p "${_frameworks_folder_path}"
 bundle_dependencies "${_executable_path}"
+
+# install_name_tool invalidates existing signatures. Apple Silicon requires
+# signed Mach-O files, so re-sign after all recursive dependency changes.
+# Sign libraries here; CMake signs the app after adding game data.
+# Keep cross-compilation possible on hosts without Apple's codesign tool.
+if command -v "${_codesign}" >/dev/null 2>&1; then
+	for _library_path in "${_frameworks_folder_path}"/*.dylib; do
+		[ -f "${_library_path}" ] || continue
+		"${_codesign}" --force --sign - "${_library_path}"
+	done
+fi

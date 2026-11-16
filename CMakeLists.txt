@@ -1449,6 +1449,13 @@ if (APPLE)
 		set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
 	endif()
 
+	if(SDL2_RUNTIME_LIBRARY)
+		add_custom_command(TARGET openclonk POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_DIR:openclonk>/Contents/Frameworks"
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SDL2_RUNTIME_LIBRARY}"
+				"$<TARGET_BUNDLE_DIR:openclonk>/Contents/Frameworks/libSDL3.dylib"
+			VERBATIM)
+	endif()
 	add_custom_command(TARGET openclonk
 		POST_BUILD COMMAND
 		"${CMAKE_CURRENT_SOURCE_DIR}/tools/osx_bundle_libs"
@@ -1599,6 +1606,16 @@ if(NOT C4GROUP_TOOL_ONLY)
 			install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${group} DESTINATION share/games/openclonk)
 		endif()
 	endforeach()
+	if(APPLE)
+		# Signing an executable inside an app also seals its resources. Do this
+		# after packing game data, once all bundle contents are final.
+		find_program(OC_CODESIGN codesign)
+		if(OC_CODESIGN)
+			add_custom_command(TARGET openclonk POST_BUILD
+				COMMAND "${OC_CODESIGN}" --force --sign - "$<TARGET_BUNDLE_DIR:openclonk>"
+				VERBATIM)
+		endif()
+	endif()
 endif()
 
 if(NOT APPLE)

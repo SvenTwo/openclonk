@@ -112,6 +112,13 @@
 		[context clearDrawable];
 }
 
+- (void) viewDidChangeBackingProperties
+{
+	[super viewDidChangeBackingProperties];
+	[self update];
+	[self setNeedsDisplay:YES];
+}
+
 - (void) drawRect:(NSRect)rect
 {
 	// better not to draw anything when the game has already finished
@@ -196,10 +203,15 @@ int32_t mouseButtonFromEvent(NSEvent* event, DWORD* modifierFlags)
 {
 	DWORD flags = 0;
 	int32_t button = mouseButtonFromEvent(event, &flags);
-	int actualSizeX = Application.isEditor ? self.frame.size.width  : ActualFullscreenX;
-	int actualSizeY = Application.isEditor ? self.frame.size.height : ActualFullscreenY;
+	NSRect backingBounds = [self convertRectToBacking:self.bounds];
+	int actualSizeX = Application.isEditor ? backingBounds.size.width  : ActualFullscreenX;
+	int actualSizeY = Application.isEditor ? backingBounds.size.height : ActualFullscreenY;
 	CGPoint mouse = [self convertPoint:[self.window mouseLocationOutsideOfEventStream] fromView:nil];
-	if (!Application.isEditor)
+	if (Application.isEditor)
+	{
+		mouse = [self convertPointToBacking:mouse];
+	}
+	else
 	{
 		mouse.x *= ActualFullscreenX/self.frame.size.width;
 		mouse.y *= ActualFullscreenY/self.frame.size.height;
@@ -210,7 +222,7 @@ int32_t mouseButtonFromEvent(NSEvent* event, DWORD* modifierFlags)
 	int y = actualSizeY - mouse.y;
 
 	C4Viewport* viewport = self.controller.viewport;
-	if (::MouseControl.IsViewport(viewport) && Console.EditCursor.GetMode() == C4CNS_ModePlay)
+	if (!Application.isEditor || (::MouseControl.IsViewport(viewport) && Console.EditCursor.GetMode() == C4CNS_ModePlay))
 	{	
 		DWORD keyMask = flags;
 		if ([event type] == NSEventTypeScrollWheel)
@@ -378,7 +390,10 @@ int32_t mouseButtonFromEvent(NSEvent* event, DWORD* modifierFlags)
 		{
 			for (NSString* fileName in files)
 			{
-				auto loc = NSMakePoint([sender draggingLocation].x, self.bounds.size.height - [sender draggingLocation].y);
+				NSPoint point = [self convertPoint:[sender draggingLocation] fromView:nil];
+				point = [self convertPointToBacking:point];
+				NSRect backingBounds = [self convertRectToBacking:self.bounds];
+				auto loc = NSMakePoint(point.x, backingBounds.size.height - point.y);
 				viewport->DropFile([fileName cStringUsingEncoding:NSUTF8StringEncoding], loc.x, loc.y);
 			}
 		}

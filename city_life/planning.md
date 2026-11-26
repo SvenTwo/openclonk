@@ -2,6 +2,8 @@
 
 [Figma Design — City Life](https://staging.figma.com/design/f3XHkj6LFKNvvpzUaGLwDk?node-id=41-86) → [CityLife.ocs](CityLife.ocs/)
 
+[Generated details layer](https://staging.figma.com/design/f3XHkj6LFKNvvpzUaGLwDk?node-id=54-2) — toggle independently from the original map. See [layer guide](design/DETAILS-LAYER.md).
+
 ## Core idea
 
 The player lives in a large castle city and can take different jobs. The initial jobs are **builder**, **miner**, and **castle combat**. Builder work begins directly at an empty construction site. Mining also begins directly by entering the mine and mining. Any restrictions on changing roles or combining them are still to be decided.

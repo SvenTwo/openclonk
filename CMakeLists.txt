@@ -1280,8 +1280,14 @@ if(NOT HEADLESS_ONLY AND NOT C4GROUP_TOOL_ONLY)
 endif()
 
 if(NOT C4GROUP_TOOL_ONLY)
+	set(OC_SERVER_SYSTEM_SOURCES ${OC_SYSTEM_SOURCES})
+	if(APPLE)
+		# Console servers need the command-line entry point, not NSApplicationMain.
+		list(REMOVE_ITEM OC_SERVER_SYSTEM_SOURCES src/platform/C4AppDelegate.mm)
+		list(APPEND OC_SERVER_SYSTEM_SOURCES src/game/ClonkMain.cpp)
+	endif()
 	add_executable(openclonk-server
-		${OC_SYSTEM_SOURCES}
+		${OC_SERVER_SYSTEM_SOURCES}
 		${OC_CLONK_SOURCES}
 		src/platform/C4AppT.cpp
 		src/platform/C4StdInProc.cpp
@@ -1305,7 +1311,7 @@ if(NOT C4GROUP_TOOL_ONLY)
 	if(UPNP_FOUND)
 		target_link_libraries(openclonk-server ${UPNP_LIBRARIES})
 	endif()
-	if(USE_COCOA)
+	if(APPLE)
 		target_link_libraries(openclonk-server "-framework Cocoa")
 	endif()
 	if(HAVE_BACKWARD)
@@ -1425,7 +1431,7 @@ endif()
 # Some Xcode/OSX specific settings involving building with clang, precompiled headers...
 ############################################################################
 
-if (APPLE)
+if (APPLE AND TARGET openclonk)
 	# for good measure - seems to be part of default OSX installation
 	# linking with static freetype library requires it
 	find_package("BZip2" REQUIRED)
@@ -1552,7 +1558,7 @@ IF(NOT CMAKE_CROSSCOMPILING)
 	EXPORT(TARGETS c4group oc-licenses-into-code FILE ${CMAKE_BINARY_DIR}/NativeToolsExport.cmake NAMESPACE native- )
 ENDIF()
 
-if(NOT C4GROUP_TOOL_ONLY)
+if(NOT C4GROUP_TOOL_ONLY AND (NOT APPLE OR TARGET openclonk))
 	# NOTE: The scripts that does the autobuilds and ultimately the automated
 	# releases as well do keep their own list of group files around currently.
 	# So if you change anything here, change it in the release scripts as well.

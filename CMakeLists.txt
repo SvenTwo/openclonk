@@ -1474,6 +1474,7 @@ endif()
 # Miscellaneous
 ############################################################################
 if(NOT C4GROUP_TOOL_ONLY)
+	enable_testing()
 	add_subdirectory(tests)
 endif()
 

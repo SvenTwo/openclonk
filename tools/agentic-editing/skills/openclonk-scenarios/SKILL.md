@@ -5,6 +5,10 @@ description: Create, edit, launch, and test OpenClonk .ocs scenarios in this che
 
 # OpenClonk scenarios
 
+For native scenario/object authoring, first use the [focused task router](../../../scenario-authoring/AGENTS.md).
+Read only relevant rules; Figma is optional. The rules cover native maps, materials, scripts, callbacks, objects,
+audio and tests. Keep this skill as the compatibility launch/editor entry point rather than duplicating those rules.
+
 Work in the current OpenClonk checkout. Paths below are relative to its root; resolve the root before running commands. Use the checked-in SDK and nearby scenarios as the API reference for this engine version.
 
 ## Choose the edit

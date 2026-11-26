@@ -1,5 +1,8 @@
 # Agentic scenario editing
 
+This is the optional Figma/world-generator route. For native scenario or custom-object work without
+Figma, start at [scenario authoring](../scenario-authoring/AGENTS.md).
+
 Read [README.md](README.md) for CLI usage and status, then [the implemented contract](design/implemented-contract.md) for supported fields and limitations. Use
 [the scenario skill](skills/openclonk-scenarios/SKILL.md) before creating, editing,
 launching, or testing engine scenarios.

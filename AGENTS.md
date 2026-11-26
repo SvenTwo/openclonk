@@ -1,6 +1,11 @@
 # Repository agent entry point
 
-For scenario authoring, map generation, or the Figma Design world editor, start at
-[tools/agentic-editing/AGENTS.md](tools/agentic-editing/AGENTS.md).
-That directory contains the canonical scenario skill and the proposed editor architecture.
-Read the tool README and implemented contract for current CLI behavior; architecture documents also describe future capabilities.
+For OpenClonk scenarios, maps, materials, scripts, custom objects, dialogue, audio,
+and gameplay tests, start at [native scenario authoring](tools/scenario-authoring/AGENTS.md).
+It routes each task to short, focused rules. Read only the relevant linked files.
+
+For maintaining those rules as you learn, read [rule maintenance](tools/scenario-authoring/rules/maintenance.md).
+
+Only when the user requests **Figma-based scenario authoring**, also read the
+[Figma world-editor entry point](tools/agentic-editing/AGENTS.md). Its architecture
+includes future capabilities; the README and implemented contract define current support.

@@ -26,6 +26,8 @@ Do not convert an existing representation merely for convenience. Do not leave a
 ## Dynamic-map rules
 
 - Include `Library_Map`; use `Resize`, not assignments to `Wdt/Hgt`. Return `true` from successful `InitializeMap`.
+- For a generated map with no bitmap input, the engine starts `InitializeMap` with the evaluated `[Landscape]` dimensions from `Scenario.txt`. Keep those dimensions by omitting `Resize`. For example, `MapWidth=72`, `MapHeight=180,12,168,192`, and `MapZoom=4` produce a 288-pixel-wide landscape with a height of 672–768 pixels. The four-number form is base, random deviation, minimum, and maximum. Call `Resize` early when script or scenario parameters should choose the size, as in [Flooded Veins](../../../planet/Worlds.ocf/FloodedVeins.ocs/Map.c). See the [map initialization](../../../src/landscape/C4MapScript.cpp) and [dimension evaluation](../../../src/landscape/C4Scenario.cpp) code.
+- Anchor bottom caves and borders to `map.Hgt`, and center them with `map.Wdt / 2`. In the scenario script, anchor the corresponding finish marker to `LandscapeHeight()` and `LandscapeWidth()`. Convert any fixed floor thickness from map pixels to landscape pixels using the configured `MapZoom`. Check the player spawn and finish clearance at both size extremes.
 - Treat `Map.c` as a map-generation context. Put normal objects and gameplay initialization in `Objects.c` / `Script.c`, after landscape generation.
 - Use a host mask to keep seams and textures inside the intended rock/soil region. Apply `MAPALGO_Turbulence` to broad geometry; use multiple scales rather than uniform speckles.
 - Never read and overwrite the same layer through a drawing algorithm; `Duplicate()` the source first. See [MapScript layers](../../../docs/sdk/script/MapScript.xml).

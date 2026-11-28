@@ -156,14 +156,18 @@ bool C4GameRes::InitNetwork(C4Network2ResList *pNetResList)
 		{
 			// Give some hints to why this might happen.
 			const char *szFilename = pResCore->getFileName();
+			const char *local_name = GetFilename(szFilename);
+			const bool is_game_pack = eType == NRT_Definitions
+				? SEqualNoCase(GetExtension(local_name), "ocd")
+				: eType == NRT_System && SEqualNoCase(local_name, C4CFN_System);
 			if (!pResCore->isLoadable() && !Game.Parameters.isLeague() &&
-			    !Application.isEditor && ::pGUI && (eType == NRT_Definitions || eType == NRT_System))
+			    !Application.isEditor && ::pGUI && is_game_pack && !std::strpbrk(local_name, "\\:"))
 			{
 				C4Group local_group;
 				// Resolve a local pack by name, never open a host-supplied path.
-				if (Reloc.Open(local_group, GetFilename(szFilename)))
+				if (Reloc.Open(local_group, local_name))
 				{
-					const auto message = FormatString(LoadResStr("IDS_NET_JOINRESMISMATCH"), GetFilename(szFilename));
+					const auto message = FormatString(LoadResStr("IDS_NET_JOINRESMISMATCH"), local_name);
 					if (!::pGUI->ShowMessageModal(message.getData(), LoadResStr("IDS_NET_JOINGAME"),
 						C4GUI::MessageDialog::btnYes | C4GUI::MessageDialog::btnNo, C4GUI::Ico_Notify))
 						return false;

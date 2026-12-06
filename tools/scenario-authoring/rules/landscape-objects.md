@@ -17,7 +17,7 @@ Use `Objects.c` for authored fixed placements and `Script.c` initialization for 
 | Plant population with growth/placement rules | [Library_Plant::Place](../../../planet/Objects.ocd/Libraries.ocd/Plants.ocd/Plant.ocd/Script.c) |
 | Search for a valid surface / cave wall | [FindLocation and Loc_* predicates](../../../planet/Objects.ocd/System.ocg/FindLocation.c) |
 | Exact creation relative to bottom contact | [CreateObjectAbove](../../../docs/sdk/script/fn/CreateObjectAbove.xml) |
-| Pick a known existing environmental definition | [Object catalogue](../../agentic-editing/design/environment-catalogue.md) |
+| Pick a known existing environmental definition | [Object catalogue](https://github.com/SvenTwo/openclonk_scenarios/blob/main/tools/agentic-editing/design/environment-catalogue.md) |
 
 Read the actual definition's `Place` method before calling it; signatures and return types differ. Some helpers return arrays, others an object or count. Placement failure is normal and must be handled.
 
@@ -30,7 +30,7 @@ Read the actual definition's `Place` method before calling it; signatures and re
 - Record initial count separately from surviving count and surviving position. Verify important gameplay objects individually, not merely by global ID count.
 - Keep spawn, essential routes and construction plots clear. Save space for player construction instead of filling every available surface.
 
-For natural environments, use clustered plants and resources with varied sizes, density and gaps; respect biome and substrate. Study actual maps rather than distributing every catalogue entry uniformly. [GoldRush](../../../planet/Worlds.ocf/GoldRush.ocs/Script.c), [IronPeak](../../../planet/Worlds.ocf/IronPeak.ocs/Script.c), and [terrain reference study](../../agentic-editing/design/terrain-reference-study.md) provide different distributions.
+For natural environments, use clustered plants and resources with varied sizes, density and gaps; respect biome and substrate. Study actual maps rather than distributing every catalogue entry uniformly. [GoldRush](../../../planet/Worlds.ocf/GoldRush.ocs/Script.c), [IronPeak](../../../planet/Worlds.ocf/IronPeak.ocs/Script.c), and [terrain reference study](https://github.com/SvenTwo/openclonk_scenarios/blob/main/tools/agentic-editing/design/terrain-reference-study.md) provide different distributions.
 
 ## Identify by ID, not folder name
 

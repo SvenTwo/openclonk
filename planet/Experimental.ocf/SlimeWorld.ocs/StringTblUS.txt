@@ -1,1 +1,0 @@
-RaceIntro=Head right and touch every flag in order. Jump down onto slime to bounce across gaps!

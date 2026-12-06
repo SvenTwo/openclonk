@@ -2,7 +2,7 @@
 
 [Routes](../AGENTS.md) · [Validation](validation.md) · [Testing](testing.md)
 
-1. Put native authoring knowledge in this folder. Put Figma contracts and generator-specific behavior in `tools/agentic-editing`; cross-link only at the optional route.
+1. Put native authoring knowledge in this folder.
 2. Add a short rule to the narrowest relevant file. Split a file when it serves distinct tasks, not merely because it is long. Keep the entry point primarily links.
 3. Link each new page from the route table and back to the entry point. Link directly to relevant neighboring rules and actual source examples.
 4. Verify advice against this checkout: SDK signature, engine parser/implementation, then a working native example. If they disagree, identify the discrepancy and prefer tested engine behavior. Do not copy an online version's API assumptions.
@@ -17,7 +17,7 @@
 
 - Follow every newly added relative link and check the example exists.
 - Run the tool's own unit tests and one relevant scenario case; exercise a failure path too.
-- Check that the task entry route is still short and Figma is optional.
+- Check that the task entry route is still short.
 - Note unsupported behavior honestly; create a future-work note only when it helps the next agent make a decision.
 
 Use `python3 tools/scenario-authoring/check_links.py` to validate local Markdown destinations in this rule set and the repository entry point.

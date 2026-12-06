@@ -47,6 +47,6 @@ Create a native `Clonk` NPC, set its name, then call `npc->SetDialogue("Guide", 
 - [Dialogue implementation](../../../planet/Objects.ocd/Helpers.ocd/Dialogue.ocd/Script.c): creation, lookup, progress, sections, stopping and message routing.
 - [Crash merchant](../../../planet/Missions.ocf/Crash.ocs/System.ocg/DlgMerchant.c): purchase branches and repeated eligibility checks; read the transaction code critically rather than assuming every historical example is perfect.
 - [Treasure Hunt Tarzan](../../../planet/Missions.ocf/TreasureHunt.ocs/System.ocg/DlgTarzan.c): dialogue tied to movement/effects.
-- [City Life merchant](../../../city_life/gameplay/System.ocg/CityMerchant.c) and [sale implementation](../../../city_life/gameplay/Jobs.c): native resource sale and dropped payment.
+- [City Life merchant](https://github.com/SvenTwo/openclonk_scenarios/blob/main/city_life/gameplay/System.ocg/CityMerchant.c) and [sale implementation](https://github.com/SvenTwo/openclonk_scenarios/blob/main/city_life/gameplay/Jobs.c): native resource sale and dropped payment.
 
 The helper also has scenario fallback callbacks with different arguments (`dialogue, clonk, target`). Prefer one routing style and inspect `Interact` before mixing scenario callbacks with `#appendto Dialogue` functions.

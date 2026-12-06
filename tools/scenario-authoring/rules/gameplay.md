@@ -50,4 +50,4 @@ These coordinates are illustrative, not safe for an arbitrary landscape. Resolve
 | Respawn configuration | [Relaunch rule](../../../planet/Objects.ocd/Rules.ocd/Relaunch.ocd/Script.c) |
 | Construction knowledge | [SetPlrKnowledge](../../../docs/sdk/script/fn/SetPlrKnowledge.xml), [Constructor library](../../../planet/Objects.ocd/Libraries.ocd/Constructor.ocd/Script.c) |
 | Stack-count behavior | [Stackable library](../../../planet/Objects.ocd/Libraries.ocd/Stackable.ocd/Script.c) |
-| Tested project economy | [City Life jobs](../../../city_life/gameplay/Jobs.c), [integration tests](../../../city_life/gameplay/Test.c) |
+| Tested project economy | [City Life jobs](https://github.com/SvenTwo/openclonk_scenarios/blob/main/city_life/gameplay/Jobs.c), [integration tests](https://github.com/SvenTwo/openclonk_scenarios/blob/main/city_life/gameplay/Test.c) |

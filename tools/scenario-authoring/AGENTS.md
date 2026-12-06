@@ -18,7 +18,6 @@ Read only the task routes you need. Use this checkout's SDK, engine and working 
 | Check files or script syntax without starting a game | [Validation](rules/validation.md) |
 | Test behavior, capture screenshots, launch for a player | [Testing](rules/testing.md) |
 | Record a new discovery or repair these rules | [Maintenance](rules/maintenance.md) |
-| **User explicitly requests Figma-based authoring** | [Figma/editor entry point](../agentic-editing/AGENTS.md) and its implemented contract |
 
 ## Always
 

@@ -1,6 +1,6 @@
 # Native scenario authoring kit
 
-Start at [AGENTS.md](AGENTS.md) for task-specific rules. This kit supports native OpenClonk scenarios and custom definitions. Figma authoring is a separate optional route.
+Start at [AGENTS.md](AGENTS.md) for task-specific rules. This kit supports native OpenClonk scenarios and custom definitions.
 
 ## Quick checks (no running game)
 

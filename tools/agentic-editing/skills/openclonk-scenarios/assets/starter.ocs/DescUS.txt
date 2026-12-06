@@ -1,2 +1,0 @@
-Agent Sandbox
-A deterministic terrain and object-placement starter. No victory condition is defined yet.

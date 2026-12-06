@@ -4,6 +4,8 @@
 
 Use Emscripten SDK 4.0.23, Ninja, CMake 3.16 or later, Python 3.9 or later, and a native C++ toolchain with the core OpenClonk dependencies. The bootstrap below was checked on Windows with the MinGW UCRT toolchain and CMake 4.5.1. Put the native compiler and its libraries on PATH. Activate Emscripten in the shell running `emcmake`.
 
+Clone [openclonk_scenarios](https://github.com/SvenTwo/openclonk_scenarios) beside this checkout for the Slime World pack, or set `-DOC_WEB_SCENARIOS_DIR=/path/to/openclonk_scenarios` when configuring the Web build.
+
 ```powershell
 cmake -S . -B out/host -G Ninja -DC4GROUP_TOOL_ONLY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build out/host --target c4group oc-licenses-into-code

@@ -32,6 +32,11 @@ function(oc_configure_web_client target)
 	option(OC_WEB_INCLUDE_MUSIC "Package optional music for the Web client" ON)
 	set(planet_dir "${CMAKE_CURRENT_SOURCE_DIR}/planet")
 	set(shell_dir "${CMAKE_CURRENT_SOURCE_DIR}/tools/web")
+	set(OC_WEB_SCENARIOS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../openclonk_scenarios"
+	    CACHE PATH "OpenClonk scenarios checkout for browser Slime World assets")
+	if(NOT EXISTS "${OC_WEB_SCENARIOS_DIR}/SlimeWorld.ocs/Scenario.txt")
+		message(FATAL_ERROR "Set OC_WEB_SCENARIOS_DIR to the openclonk_scenarios checkout.")
+	endif()
 	set(game_groups System.ocg Graphics.ocg Material.ocg Objects.ocd Decoration.ocd Sound.ocg
 	                Experimental.ocf Tutorials.ocf)
 	set(pack_options)
@@ -44,12 +49,16 @@ function(oc_configure_web_client target)
 		file(GLOB_RECURSE group_files LIST_DIRECTORIES false CONFIGURE_DEPENDS "${planet_dir}/${group}/*")
 		list(APPEND pack_inputs ${group_files})
 	endforeach()
+	file(GLOB_RECURSE slime_files LIST_DIRECTORIES false CONFIGURE_DEPENDS
+		"${OC_WEB_SCENARIOS_DIR}/SlimeWorld.ocs/*")
+	list(APPEND pack_inputs ${slime_files})
 	set(shell_files index.html style.css shell.mjs assets.mjs profiles.mjs storage.mjs)
 	list(TRANSFORM shell_files PREPEND "${shell_dir}/")
 	add_custom_command(
 		OUTPUT "${web_dir}/asset-manifest.json"
 		COMMAND "${Python3_EXECUTABLE}" "${shell_dir}/pack_assets.py"
 		        --planet "${planet_dir}" --c4group "$<TARGET_FILE:${native_c4group}>"
+		        --scenarios "${OC_WEB_SCENARIOS_DIR}"
 		        --output "${web_dir}" ${pack_options}
 		DEPENDS ${native_c4group} "${shell_dir}/pack_assets.py" ${shell_files} ${pack_inputs}
 		COMMENT "Packing and checking Web release assets"

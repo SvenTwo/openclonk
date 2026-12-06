@@ -43,4 +43,4 @@ For scenario-owned behavior on another object, either use a global bridge callin
 - [Ruby sparkle](../../../planet/Objects.ocd/Items.ocd/Resources.ocd/Ruby.ocd/Script.c): object-bound classic `Fx*` callbacks and effect-owned particle data.
 - [AmbienceSound](../../../planet/Objects.ocd/Environment.ocd/Ambience.ocd/AmbienceSound.ocd/Script.c): newer `new Effect` proplist with `Construction` and `Timer`; copy one style consistently.
 - [Schedule implementation](../../../planet/System.ocg/Schedule.c): actual argument forwarding and target lifetime.
-- [City Life buyer](../../../city_life/gameplay/Jobs.c): scenario bridge and one-time payment; a project example, not a generic engine builtin.
+- [City Life buyer](https://github.com/SvenTwo/openclonk_scenarios/blob/main/city_life/gameplay/Jobs.c): scenario bridge and one-time payment; a project example, not a generic engine builtin.

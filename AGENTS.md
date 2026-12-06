@@ -9,7 +9,3 @@ on every turn. Before creating or editing a scenario or custom object, follow th
 rule and read the router plus the task's linked rule files.
 
 For maintaining those rules as you learn, read [rule maintenance](tools/scenario-authoring/rules/maintenance.md).
-
-Only when the user requests **Figma-based scenario authoring**, also read the
-[Figma world-editor entry point](tools/agentic-editing/AGENTS.md). Its architecture
-includes future capabilities; the README and implemented contract define current support.
